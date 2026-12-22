@@ -1,0 +1,32 @@
+{
+  "name": "eco-calc-ev",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n shared,api,web \"npm run dev -w @eco-calc-ev/shared\" \"npm run dev -w @eco-calc-ev/api\" \"npm run dev -w @eco-calc-ev/web\"",
+    "build": "npm run build -w @eco-calc-ev/shared && npm run build -w @eco-calc-ev/api && npm run build -w @eco-calc-ev/web",
+    "dev:shared": "npm run dev -w @eco-calc-ev/shared",
+    "dev:web": "npm run dev -w @eco-calc-ev/web",
+    "dev:api": "npm run dev -w @eco-calc-ev/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
