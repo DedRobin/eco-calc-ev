@@ -1,0 +1,14 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// TODO: модели по ARCHITECTURE.md, раздел 5 — User, Car, Trip, UserSettings, RefreshToken.
+// TODO: связи User 1—N Car 1—N Trip, User 1—1 UserSettings, User 1—N RefreshToken;
+//       onDelete: Cascade для поездок автомобиля и автомобилей пользователя.
+// TODO: индексы Car(userId), Trip(carId, tripDate); email и userId настроек — unique.
+// TODO: числовые поля — Decimal; enum RangeStandard и Currency согласовать с packages/shared.
