@@ -4,6 +4,7 @@
 
 - Требования продукта — [PRD.md](PRD.md)
 - Техническая архитектура — [ARCHITECTURE.md](ARCHITECTURE.md)
+- Правила участия и соглашение о коммитах — [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Структура
 
