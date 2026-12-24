@@ -6,6 +6,7 @@ import { CarsModule } from "./cars/cars.module";
 import { TripsModule } from "./trips/trips.module";
 import { StatsModule } from "./stats/stats.module";
 import { SettingsModule } from "./settings/settings.module";
+import { HealthModule } from "./health/health.module";
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { SettingsModule } from "./settings/settings.module";
     TripsModule,
     StatsModule,
     SettingsModule,
+    HealthModule,
   ],
   // TODO: providers — APP_GUARD (JwtAuthGuard), APP_PIPE (ValidationPipe), ThrottlerModule.
 })
