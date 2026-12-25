@@ -18,6 +18,11 @@ const bootstrap = async () => {
   app.enableShutdownHooks();
   app.disable("x-powered-by");
 
+  app.enableCors({
+    origin: process.env.WEB_ORIGIN,
+    credentials: true,
+  });
+
   await app.listen(process.env.PORT ?? 3001);
 };
 
