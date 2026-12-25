@@ -14,6 +14,9 @@ services:
       retries: 5
       start_period: 10s
   api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
     read_only: true
     tmpfs:
       - /tmp
@@ -21,13 +24,28 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    build: .
     ports:
       - "3001:3001"
     environment:
       - "DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+      - "WEB_ORIGIN=${WEB_ORIGIN}"
     depends_on:
       postgres:
-        condition: service_healthy        
+        condition: service_healthy    
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    read_only: true
+    tmpfs: ["/tmp", "/app/apps/web/.next/cache"]
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "3000:3000"
+
 volumes:
   postgres-data:
