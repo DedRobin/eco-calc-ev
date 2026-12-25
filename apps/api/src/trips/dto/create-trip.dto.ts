@@ -1,4 +1,14 @@
-// TODO: CreateTripDto — поля по PRD, раздел 3.2:
-//       tripDate (дата), distanceKm (> 0), consumptionKwhPer100Km (> 0).
-// TODO: декораторы class-validator; класс реализует тип CreateTripDto из @eco-calc-ev/shared.
-export class CreateTripDto {}
+import { IsDateString, IsNumber, IsPositive } from "class-validator";
+
+export class CreateTripDto {
+  @IsDateString()
+  tripDate!: string;
+
+  @IsNumber()
+  @IsPositive()
+  distanceKm!: number;
+
+  @IsNumber()
+  @IsPositive()
+  consumptionKwhPer100Km!: number;
+}
