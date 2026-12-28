@@ -10,7 +10,6 @@ const bootstrap = async () => {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // TODO: cookie-parser для refresh-cookie.
-  // TODO: глобальный JwtAuthGuard через APP_GUARD (публичные маршруты — @Public).
   // TODO: rate limiting на /auth/* (@nestjs/throttler).
 
   app.setGlobalPrefix("api", {

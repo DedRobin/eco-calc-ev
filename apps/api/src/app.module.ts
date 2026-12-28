@@ -1,7 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { APP_GUARD } from "@nestjs/core";
 
 import { AuthModule } from "./auth/auth.module";
+import { JwtAuthGuard } from "./auth/guards/jwt-auth.guard";
 import { CarsModule } from "./cars/cars.module";
 import { HealthModule } from "./health/health.module";
 import { PrismaModule } from "./prisma/prisma.module";
@@ -20,6 +22,7 @@ import { TripsModule } from "./trips/trips.module";
     SettingsModule,
     HealthModule,
   ],
-  // TODO: providers — APP_GUARD (JwtAuthGuard), APP_PIPE (ValidationPipe), ThrottlerModule.
+  providers: [{ provide: APP_GUARD, useClass: JwtAuthGuard }],
+  // TODO: ThrottlerModule.
 })
 export class AppModule {}

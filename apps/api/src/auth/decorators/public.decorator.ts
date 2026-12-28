@@ -1,2 +1,4 @@
-// TODO: декоратор @Public — SetMetadata с константой ключа (например IS_PUBLIC_KEY).
-// TODO: экспортировать константу ключа и сам декоратор; JwtAuthGuard пропускает такие маршруты.
+import { SetMetadata } from "@nestjs/common";
+
+export const IS_PUBLIC_KEY = "isPublic";
+export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
