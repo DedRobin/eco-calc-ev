@@ -1,7 +1,8 @@
 "use client";
 
-import { API_URL } from "@/shared/api/client";
 import { useState } from "react";
+
+import { API_URL } from "@/shared/api/client";
 
 export default function TestPage() {
   const [status, setStatus] = useState<"idle" | "ok" | "error">("idle");

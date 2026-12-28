@@ -8,9 +8,10 @@ import {
   Post,
   Query,
 } from "@nestjs/common";
-import { TripsService } from "./trips.service";
+
 import { CreateTripDto } from "./dto/create-trip.dto";
 import { UpdateTripDto } from "./dto/update-trip.dto";
+import { TripsService } from "./trips.service";
 
 @Controller()
 export class TripsController {

@@ -3,6 +3,7 @@ import ts from "typescript";
 import tseslint from "typescript-eslint";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import eslintConfigPrettier from "eslint-config-prettier";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 
 // Наборы eslint-config-next рассчитаны на корень Next-приложения;
 // в монорепозитории ограничиваем их путями apps/web.
@@ -126,6 +127,7 @@ export default tseslint.config(
     extends: [...tseslint.configs.recommendedTypeChecked],
     plugins: {
       local: { rules: { "predicate-naming": predicateNamingRule } },
+      "simple-import-sort": simpleImportSort,
     },
     languageOptions: {
       parserOptions: {
@@ -159,6 +161,8 @@ export default tseslint.config(
       // Функции не длиннее 40 строк; считаются все строки, включая пустые и комментарии.
       "max-lines-per-function": ["error", { max: 40 }],
       "local/predicate-naming": "error",
+      "simple-import-sort/imports": "error",
+      "simple-import-sort/exports": "error",
     },
   },
   {

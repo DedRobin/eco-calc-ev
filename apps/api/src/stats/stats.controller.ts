@@ -1,4 +1,5 @@
 import { Controller, Get, Param, Query } from "@nestjs/common";
+
 import { StatsService } from "./stats.service";
 
 @Controller("cars/:carId/stats")

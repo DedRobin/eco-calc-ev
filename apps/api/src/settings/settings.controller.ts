@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Patch } from "@nestjs/common";
-import { SettingsService } from "./settings.service";
+
 import { UpdateSettingsDto } from "./dto/update-settings.dto";
+import { SettingsService } from "./settings.service";
 
 @Controller("settings")
 export class SettingsController {
