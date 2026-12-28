@@ -8,8 +8,6 @@ const bootstrap = async () => {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // TODO: cookie-parser для refresh-cookie.
-  // TODO: CORS — origin из WEB_ORIGIN, credentials: true.
-  // TODO: глобальный ValidationPipe (whitelist, forbidNonWhitelisted, transform).
   // TODO: глобальный JwtAuthGuard через APP_GUARD (публичные маршруты — @Public).
   // TODO: rate limiting на /auth/* (@nestjs/throttler).
 
