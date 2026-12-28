@@ -11,7 +11,7 @@ export default function TestPage() {
     try {
       const response = await fetch(`${API_URL}/health/live`);
       if (!response.ok) {
-        throw new Error('Status not ok')
+        throw new Error("Status not ok");
       }
       console.log(await response.json());
       setStatus("ok");
