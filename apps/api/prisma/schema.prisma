@@ -7,8 +7,73 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// TODO: модели по ARCHITECTURE.md, раздел 5 — User, Car, Trip, UserSettings, RefreshToken.
-// TODO: связи User 1—N Car 1—N Trip, User 1—1 UserSettings, User 1—N RefreshToken;
-//       onDelete: Cascade для поездок автомобиля и автомобилей пользователя.
-// TODO: индексы Car(userId), Trip(carId, tripDate); email и userId настроек — unique.
-// TODO: числовые поля — Decimal; enum RangeStandard и Currency согласовать с packages/shared.
+// TODO: Согласовать с packages/shared.
+
+enum RangeStandard {
+  WLTP
+  EPA
+  CLTC
+  NEDC
+}
+
+enum Currency {
+  BYN
+  USD
+  EUR
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  cars          Car[]
+  settings      UserSettings?
+  refreshTokens RefreshToken[]
+}
+
+model Car {
+  id                 String        @id @default(uuid()) @db.Uuid
+  userId             String        @db.Uuid
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name               String
+  batteryCapacityKwh Decimal       @db.Decimal(5, 2)
+  passportRangeKm    Decimal       @db.Decimal(6, 2)
+  rangeStandard      RangeStandard
+  createdAt          DateTime      @default(now())
+  trips              Trip[]
+
+  @@index([userId])
+}
+
+model Trip {
+  id                     String   @id @default(uuid()) @db.Uuid
+  carId                  String   @db.Uuid
+  car                    Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  tripDate               DateTime @db.Date
+  distanceKm             Decimal  @db.Decimal(6, 2)
+  consumptionKwhPer100Km Decimal  @db.Decimal(6, 2)
+  createdAt              DateTime @default(now())
+
+  @@index([carId, tripDate])
+}
+
+model UserSettings {
+  userId      String   @id @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currency    Currency
+  energyPrice Decimal  @db.Decimal(10, 4)
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  familyId  String   @db.Uuid
+  isUsed    Boolean  @default(false)
+  expiresAt DateTime
+
+  @@index([tokenHash, userId])
+}
