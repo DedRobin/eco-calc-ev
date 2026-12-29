@@ -1,3 +1,5 @@
-// TODO: UpdateCarDto — частичное обновление полей CreateCarDto (PartialType).
-// TODO: класс реализует тип UpdateCarDto из @eco-calc-ev/shared.
-export class UpdateCarDto {}
+import { PartialType } from "@nestjs/mapped-types";
+
+import { CreateCarDto } from "./create-car.dto";
+
+export class UpdateCarDto extends PartialType(CreateCarDto) {}

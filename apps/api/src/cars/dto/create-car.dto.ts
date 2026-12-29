@@ -1,5 +1,25 @@
-// TODO: CreateCarDto — поля по PRD, раздел 3.1:
-//       name (строка, обязательное), batteryCapacityKwh (> 0),
-//       passportRangeKm (> 0), rangeStandard (enum RangeStandard).
-// TODO: декораторы class-validator; класс реализует тип CreateCarDto из @eco-calc-ev/shared.
-export class CreateCarDto {}
+import { RangeStandard } from "@prisma/client";
+import {
+  IsEnum,
+  IsNotEmpty,
+  IsNumber,
+  IsPositive,
+  IsString,
+} from "class-validator";
+
+export class CreateCarDto {
+  @IsString()
+  @IsNotEmpty()
+  name!: string;
+
+  @IsNumber()
+  @IsPositive()
+  batteryCapacityKwh!: number;
+
+  @IsNumber()
+  @IsPositive()
+  passportRangeKm!: number;
+
+  @IsEnum(RangeStandard)
+  rangeStandard!: RangeStandard;
+}
