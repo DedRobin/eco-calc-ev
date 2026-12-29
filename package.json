@@ -17,7 +17,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test:api": "npm test -w @eco-calc-ev/api && npm run test:e2e -w @eco-calc-ev/api",
+    "test": "npm test --workspaces --if-present"
   },
   "devDependencies": {
     "concurrently": "^9.0.0",
