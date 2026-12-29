@@ -169,5 +169,12 @@ export default tseslint.config(
     files: ["apps/api/**/*.ts"],
     languageOptions: { globals: { ...globals.node } },
   },
+  // Exceptions 
+  {
+    files: ["apps/api/**/*.spec.ts", "apps/api/test/**/*.e2e-spec.ts"],
+    rules: {
+      "max-lines-per-function": "off",
+    },
+  },
   eslintConfigPrettier,
 );
